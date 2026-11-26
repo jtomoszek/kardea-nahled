@@ -63,9 +63,25 @@
   var form = document.getElementById('rxForm');
 
   if (form) {
-    // datum narození nemůže být v budoucnu
+    // datum narození: volné psaní (19.3.1990, 19. 3. 1990, 19031990…),
+    // musí existovat, nesmí být v budoucnu; vrací DD.MM.RRRR, jinak null
+    var parseBday = function (v) {
+      v = (v || '').trim();
+      var m = v.match(/^(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{4})$/) ||
+              v.match(/^(\d{2})(\d{2})(\d{4})$/);
+      if (!m) return null;
+      var d = +m[1], mo = +m[2], y = +m[3];
+      var dt = new Date(y, mo - 1, d);
+      if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return null;
+      if (y < 1900 || dt > new Date()) return null;
+      return ('0' + d).slice(-2) + '.' + ('0' + mo).slice(-2) + '.' + y;
+    };
+
     var bday = document.getElementById('rxDate');
-    if (bday) bday.max = new Date().toISOString().slice(0, 10);
+    if (bday) bday.addEventListener('blur', function () {
+      var p = parseBday(bday.value);
+      if (p) bday.value = p;
+    });
 
     var status = document.getElementById('rxStatus');
     var consentWrap = document.getElementById('rxConsentWrap');
@@ -90,7 +106,7 @@
       var ok = true;
 
       ok = markField(f.jmeno, f.jmeno.value.trim().length >= 3) && ok;
-      ok = markField(f.datum, !!f.datum.value) && ok;
+      ok = markField(f.datum, !!parseBday(f.datum.value)) && ok;
       ok = markField(f.telefon, isPhone(f.telefon.value)) && ok;
       ok = markField(f.email, isEmail(f.email.value)) && ok;
       ok = markField(f.lek, f.lek.value.trim().length >= 2) && ok;
@@ -128,7 +144,7 @@
         _subject: 'Žádost o předpis léku — ' + form.elements.jmeno.value.trim(),
         _honey: form.elements._honey ? form.elements._honey.value : '',
         'Jméno a příjmení': form.elements.jmeno.value.trim(),
-        'Datum narození': form.elements.datum.value,
+        'Datum narození': parseBday(form.elements.datum.value),
         'Telefon': form.elements.telefon.value.trim(),
         'E-mail': form.elements.email.value.trim(),
         'Název léku': form.elements.lek.value.trim(),

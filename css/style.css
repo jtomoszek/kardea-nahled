@@ -678,14 +678,6 @@ section[id], main[id] { scroll-margin-top: clamp(88px, 11vw, 118px); }
   background: var(--white); font: inherit; font-size: .97rem; line-height: 1.5; color: var(--ink);
   transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
 }
-/* iOS nectí width u data a pole přetékalo z karty */
-.field input[type="date"] {
-  -webkit-appearance: none;
-  appearance: none;
-  min-width: 0;
-  max-width: 100%;
-  display: block;
-}
 .field input::placeholder { color: var(--muted-light); }
 .field input:focus { outline: none; border-color: var(--yellow-dark); box-shadow: 0 0 0 4px rgba(241, 203, 69, .25); }
 .field.has-error input { border-color: #c2402f; }
