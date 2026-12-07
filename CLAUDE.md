@@ -21,7 +21,10 @@ Hostuje to GitHub Pages přímo z kořene větve `main`.
   spadne na adresu `jtomoszek.github.io` a kardea.cz přestane fungovat.
 - **Neměnit `<meta name="robots">` na `noindex`.** Vyhledávače by web vyhodily.
 - **Neměnit `data-endpoint` u formuláře** (`index.html`, `<form id="rxForm">`).
-  Tudy chodí žádosti o předpis léku na info@kardea.cz.
+  Tudy chodí žádosti o předpis léku přes službu Forminit na info@kardea.cz.
+  Formulář posílá JSON ve formátu Forminitu (`blocks`, všechna pole jako
+  `text`) — nepřidávat blok `sender`, Forminit u něj odmítá jména s jinými
+  znaky než písmena, mezery, pomlčky, apostrofy a tečky.
 - **Neměnit token v `data-cf-beacon`** na konci `index.html`. Je to měření
   návštěvnosti.
 - **Nepřidávat Google Analytics, Facebook pixel, chat ani jiné cizí skripty.**
@@ -85,6 +88,8 @@ přidávat obrázek, drž se toho a ukládej do WebP, ať se web nezpomalí.
 
 - **Doména a DNS** — Active24 (ne v tomhle repozitáři)
 - **Měření návštěvnosti** — Cloudflare Web Analytics
-- **Formulář na předpis** — služba FormSubmit, doručuje na info@kardea.cz
+- **Formulář na předpis** — služba Forminit (formulář `ys9vhl1aejw`, data v EU),
+  upozornění chodí na info@kardea.cz z notifications@forminit-mail.com.
+  Do prosince 2026 to byl FormSubmit, který opakovaně vypadával.
 - **Zdrojové soubory** (logo z Affinity, původní WordPress, fotky v plné
   velikosti) — soukromý repozitář `jtomoszek/kardea`

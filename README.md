@@ -47,5 +47,5 @@ git revert HEAD && git push
 | Doména a DNS | Active24 |
 | Hosting | GitHub Pages |
 | Měření návštěvnosti | Cloudflare Web Analytics |
-| Formulář na předpis léku | FormSubmit → info@kardea.cz |
+| Formulář na předpis léku | Forminit → info@kardea.cz |
 | Zdrojové soubory a archiv | soukromý repozitář `jtomoszek/kardea` |

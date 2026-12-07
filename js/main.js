@@ -140,15 +140,26 @@
         return;
       }
 
+      var f = form.elements;
+
+      // past na roboty: vyplněné skryté pole = robot, tváříme se, že je hotovo
+      if (f._honey && f._honey.value) {
+        setStatus('ok', 'Žádost jsme přijali. Ozveme se vám zpravidla do jednoho pracovního dne.');
+        form.reset();
+        return;
+      }
+
+      // formát služby Forminit: pole jako „bloky“; vše jako text, aby služba
+      // neodmítla žádost kvůli neobvyklému zápisu jména nebo e-mailu
       var data = {
-        _subject: 'Žádost o předpis léku — ' + form.elements.jmeno.value.trim(),
-        _honey: form.elements._honey ? form.elements._honey.value : '',
-        'Jméno a příjmení': form.elements.jmeno.value.trim(),
-        'Datum narození': parseBday(form.elements.datum.value),
-        'Telefon': form.elements.telefon.value.trim(),
-        'E-mail': form.elements.email.value.trim(),
-        'Název léku': form.elements.lek.value.trim(),
-        'Souhlas se zpracováním': 'ano'
+        blocks: [
+          { type: 'text', name: 'jmeno', value: f.jmeno.value.trim() },
+          { type: 'text', name: 'datum_narozeni', value: parseBday(f.datum.value) },
+          { type: 'text', name: 'email', value: f.email.value.trim() },
+          { type: 'text', name: 'telefon', value: f.telefon.value.trim() },
+          { type: 'text', name: 'lek', value: f.lek.value.trim() },
+          { type: 'text', name: 'souhlas', value: 'ano' }
+        ]
       };
 
       var endpoint = (form.dataset.endpoint || '').trim();
@@ -161,13 +172,13 @@
 
         fetch(endpoint, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(data)
         })
           .then(function (r) { return r.json().catch(function () { return {}; }); })
           .then(function (res) {
-            // služba vrací úspěch i v těle odpovědi, samotný stav 200 nestačí
-            if (res.success === false || res.success === 'false') throw new Error(res.message || 'odmítnuto');
+            // úspěch jen při výslovném success: true v odpovědi služby
+            if (res.success !== true) throw new Error(res.message || 'odmítnuto');
             setStatus('ok', 'Žádost jsme přijali. Ozveme se vám zpravidla do jednoho pracovního dne.');
             form.reset();
           })
