@@ -485,4 +485,64 @@
   /* ------------------------------------------------------------- rok */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
+
+  /* ================================= OZNÁMENÍ — dovolená, změna provozu =====
+     Text a data jsou v oznameni.json. Oznámení se samo ukáže v den
+     zobrazit_od a zmizí po dni zobrazit_do (oba dny včetně, český čas).
+     Když není co ukázat nebo se soubor nenačte, na stránce nic nepřibude. */
+  var noticeBoxes = document.querySelectorAll('[data-oznameni]');
+
+  if (noticeBoxes.length && window.fetch) {
+    var pad = function (n) { return ('0' + n).slice(-2); };
+    var todayPrague = function () {
+      var now = new Date();
+      try {
+        var p = {};
+        new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Prague', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).formatToParts(now).forEach(function (x) { p[x.type] = x.value; });
+        return p.year + '-' + p.month + '-' + p.day;
+      } catch (e) {
+        return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+      }
+    };
+    var isDate = function (v) { return /^\d{4}-\d{2}-\d{2}$/.test(v || ''); };
+
+    fetch('oznameni.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        var today = todayPrague();
+        var active = list.filter(function (o) {
+          return o && o.nadpis && isDate(o.zobrazit_od) && isDate(o.zobrazit_do) &&
+            o.zobrazit_od <= today && today <= o.zobrazit_do;
+        });
+        if (!active.length) return;
+
+        noticeBoxes.forEach(function (box) {
+          active.forEach(function (o) {
+            var item = document.createElement('div');
+            var mark = document.createElement('span');
+            var body = document.createElement('div');
+            var title = document.createElement('p');
+            item.className = 'notice__item';
+            mark.className = 'notice__mark';
+            mark.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+            title.className = 'notice__title';
+            title.textContent = o.nadpis;
+            body.appendChild(title);
+            if (o.text) {
+              var text = document.createElement('p');
+              text.className = 'notice__text';
+              text.textContent = o.text;
+              body.appendChild(text);
+            }
+            item.appendChild(mark);
+            item.appendChild(body);
+            box.appendChild(item);
+          });
+          box.hidden = false;
+        });
+      })
+      .catch(function () { /* oznámení není nutné k chodu webu */ });
+  }
 })();

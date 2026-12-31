@@ -60,6 +60,7 @@ css/style.css   design systém — barvy a rozměry jsou nahoře v :root
 js/main.js      menu, FAQ, formulář, animace nadpisů, tečky na pozadí
 assets/         logo (SVG), fotky, favicony
 fonts/          Plus Jakarta Sans, hostovaný lokálně
+oznameni.json   oznámení o dovolené apod., viz níže
 CNAME           doména — nesahat
 robots.txt      pro vyhledávače
 sitemap.xml     mapa webu
@@ -77,6 +78,26 @@ Kotvy v `index.html`: `#lekar`, `#sluzby`, `#proc`, `#prubeh`, `#predpis`,
 Web je česky, vyká se, tón je věcný a klidný — bez marketingových superlativů.
 Nadpisy jsou krátké. Když text zkracuješ nebo prodlužuješ, zkontroluj, že se
 nerozbije zalomení na mobilu (šířka 375 px).
+
+## Oznámení (dovolená, změna provozu)
+
+Text je v `oznameni.json`. Prázdný seznam `[]` = na webu nic není. Zobrazuje se
+nahoře v úvodu a u ordinační doby, samo podle dat (oba dny včetně, český čas):
+
+```json
+[
+  {
+    "zobrazit_od": "RRRR-MM-DD",
+    "zobrazit_do": "RRRR-MM-DD",
+    "nadpis": "Krátký nadpis",
+    "text": "Podrobnosti, zástup, kam volat."
+  }
+]
+```
+
+`zobrazit_od` dej klidně pár týdnů před dovolenou, `zobrazit_do` na její poslední
+den. Termíny ani zástup si nevymýšlej, zeptej se. Hodiny v ordinační době ani
+strukturovaná data se tím nemění.
 
 ## Obrázky
 

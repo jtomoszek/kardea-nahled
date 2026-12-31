@@ -21,7 +21,7 @@
 
 <!-- srdce v úvodní sekci je největší vykreslený prvek — ať ho prohlížeč najde hned -->
 <link rel="preload" as="image" href="assets/heart.webp" fetchpriority="high" />
-<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/style.css?v=2026-12-31" />
 </head>
 <body>
 
@@ -89,6 +89,9 @@
   <section class="hero">
     <canvas class="dotfield" id="dotfield" aria-hidden="true"></canvas>
     <div class="shell">
+      <!-- oznámení (dovolená apod.) — plní se z oznameni.json, jinak je skryté -->
+      <div class="notice notice--top" data-oznameni role="region" aria-label="Oznámení ordinace" hidden></div>
+
       <div class="hero__grid">
         <div>
           <p class="eyebrow hero__eyebrow">MUDr. Jan Pavlas &nbsp;·&nbsp; Kardiolog</p>
@@ -724,6 +727,7 @@
       <div class="contact__hours">
         <div class="hours">
           <h3>Ordinační doba</h3>
+          <div class="notice notice--hours" data-oznameni hidden></div>
           <div class="hours__row"><span class="d">Pondělí</span><span class="t">7.00 – 12.00 &nbsp; 13.00 – 15.30</span></div>
           <div class="hours__row"><span class="d">Úterý</span><span class="t">7.00 – 12.00 &nbsp; 13.00 – 17.00</span></div>
           <div class="hours__row"><span class="d">Středa</span><span class="t">7.00 – 12.00 &nbsp; 13.00 – 15.00</span></div>
@@ -843,7 +847,7 @@
 }
 </script>
 
-<script src="js/main.js?v=2026-12-07"></script>
+<script src="js/main.js?v=2026-12-31"></script>
 
 <!-- Cloudflare Web Analytics — měření bez cookies, nevyžaduje souhlas -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
